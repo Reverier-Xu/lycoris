@@ -10,7 +10,6 @@ default-members = ["crates/*"]
 
 [workspace.package]
 version      = "0.0.1"
-authors      = ["Reverier-Xu <reverier.xu@woooo.tech>"]
 edition      = "2024"
 rust-version = "1.100"
 description  = "..."
@@ -41,6 +40,9 @@ lycoris-storage = { path = "crates/storage" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
+
+[workspace.metadata]
+authors = ["Reverier-Xu <reverier.xu@woooo.tech>"]
 
 [profile.dev]
 split-debuginfo = "unpacked"
