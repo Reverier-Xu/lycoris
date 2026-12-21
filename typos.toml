@@ -1,0 +1,8 @@
+[files]
+# Mirrors .gitignore so explicit path checks (`typos --force-exclude` etc.)
+# skip generated artifacts too.
+extend-exclude = [
+  "target",
+  "cache",
+  "dist",
+]
