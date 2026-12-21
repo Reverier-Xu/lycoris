@@ -44,6 +44,11 @@ jobs:
         with:
           tool: protoc@3
 
+      - name: install tombi
+        uses: taiki-e/install-action@v2
+        with:
+          tool: tombi
+
       - name: cache cargo artifacts
         uses: Swatinem/rust-cache@v2
 
@@ -52,6 +57,11 @@ jobs:
 
       - name: cargo fmt
         run: cargo +nightly fmt --all -- --check
+
+      - name: tombi check
+        run: |
+          tombi format --offline --check .
+          tombi lint --offline .
 
       - name: cargo clippy
         run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
