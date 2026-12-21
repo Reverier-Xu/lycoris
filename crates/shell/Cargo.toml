@@ -34,28 +34,8 @@ pkg-url = "{ repo }/releases/download/{ version }/{ name }-x86_64-unknown-linux-
 pkg-fmt = "zip"
 
 [dependencies]
-clap                         = { workspace = true, features = ["derive"] }
-is-root.workspace            = true
-lycoris-client.workspace     = true
-lycoris-config.workspace     = true
-lycoris-core.workspace       = true
-lycoris-daemon.workspace     = true
-lycoris-overlay.workspace    = true
-lycoris-proto.workspace      = true
-lycoris-tls.workspace        = true
-rustls.workspace             = true
-semver.workspace             = true
-serde.workspace              = true
-serde_json.workspace         = true
-service-manager.workspace    = true
-thiserror.workspace          = true
-tokio.workspace              = true
-toml.workspace               = true
-tracing.workspace            = true
-tracing-subscriber.workspace = true
 
 [dev-dependencies]
-tempfile.workspace = true
 
 [lints]
 workspace = true
