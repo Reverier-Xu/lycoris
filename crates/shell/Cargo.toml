@@ -1,19 +1,15 @@
 [package]
 name = "lycoris"
 
-authors.workspace      = true
-description.workspace  = true
-edition.workspace      = true
-homepage.workspace     = true
-license.workspace      = true
-readme.workspace       = true
-repository.workspace   = true
-rust-version.workspace = true
 version.workspace      = true
-
-[[bin]]
-name = "lycoris"
-path = "src/main.rs"
+authors.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+description.workspace  = true
+readme.workspace       = true
+homepage.workspace     = true
+repository.workspace   = true
+license.workspace      = true
 
 # Prebuilt-binary metadata for `cargo binstall lycoris`: the release
 # workflow (.github/workflows/github_release.yml) publishes
@@ -32,6 +28,10 @@ pkg-url = "{ repo }/releases/download/{ version }/{ name }-x86_64-unknown-linux-
 # Windows packages are zip archives.
 [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
 pkg-fmt = "zip"
+
+[[bin]]
+name = "lycoris"
+path = "src/main.rs"
 
 [dependencies]
 

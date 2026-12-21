@@ -1,36 +1,23 @@
 [workspace]
-members = ["crates/*", "extensions/*"]
+resolver        = "3"
+members         = ["crates/*", "extensions/*"]
 # Only crates/* belongs to the default build: extensions are wasm guests
 # (their `cdylib` crate type only makes sense for wasm32, so a workspace-wide
 # `cargo build` for a host target — e.g. musl — must not assemble them), and
 # testkit is dev-only test fixtures. Explicit `-p` builds are unaffected,
 # and `--workspace` (used by the quality gates) still covers everything.
 default-members = ["crates/*"]
-resolver        = "3"
 
 [workspace.package]
-authors      = ["Reverier-Xu <reverier.xu@woooo.tech>"]
-description  = "..."
-edition      = "2024"
-homepage     = "https://lycoris.woooo.tech"
-license      = "GPL-2.0-or-later"
-readme       = "README.md"
-repository   = "https://github.com/Reverier-Xu/lycoris"
-rust-version = "1.100"
 version      = "0.0.1"
-
-[profile.dev]
-codegen-units   = 16
-split-debuginfo = "unpacked"
-
-[profile.release]
-codegen-units = 1
-lto           = "thin"
-opt-level     = "z"
-strip         = true
-
-[workspace.lints.rust]
-unsafe_code = "forbid"
+authors      = ["Reverier-Xu <reverier.xu@woooo.tech>"]
+edition      = "2024"
+rust-version = "1.100"
+description  = "..."
+readme       = "README.md"
+homepage     = "https://lycoris.woooo.tech"
+repository   = "https://github.com/Reverier-Xu/lycoris"
+license      = "GPL-2.0-or-later"
 
 [workspace.dependencies]
 clap               = "4.6"
@@ -51,3 +38,16 @@ wat                = "1"
 lycoris-config  = { path = "crates/config" }
 lycoris-daemon  = { path = "crates/daemon" }
 lycoris-storage = { path = "crates/storage" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+split-debuginfo = "unpacked"
+codegen-units   = 16
+
+[profile.release]
+opt-level     = "z"
+strip         = true
+lto           = "thin"
+codegen-units = 1

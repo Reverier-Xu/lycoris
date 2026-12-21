@@ -12,6 +12,6 @@ e2e/docker-compose.yml
 *.md
 Cargo.lock
 rustfmt.toml
-taplo.toml
+tombi.toml
 .codex
 AGENTS.md
